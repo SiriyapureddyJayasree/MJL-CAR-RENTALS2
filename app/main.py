@@ -1,3 +1,4 @@
+import logging
 from datetime import date, datetime, timedelta
 from uuid import uuid4
 import secrets
@@ -76,17 +77,15 @@ def book(car_id):
     db.session.add(verification)
     db.session.commit()
 
-    try:
+       try:
         send_booking_otp(current_user, booking, otp)
     except Exception:
+        logging.exception("BOOKING OTP EMAIL FAILED")
         db.session.delete(verification)
         db.session.delete(booking)
         db.session.commit()
         flash('We could not send the OTP email. Please check the email service configuration and try again.','error')
         return redirect(url_for('main.index'))
-
-    flash('A 6-digit verification code has been sent to your registered email address. It expires in 5 minutes.','success')
-    return redirect(url_for('main.verify_booking',booking_id=booking.id))
 
 @main_bp.route('/booking/<int:booking_id>/verify', methods=['GET','POST'])
 @login_required
