@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Verify booking | DriveEase{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-card">
+    <p class="eyebrow">EMAIL VERIFICATION</p>
+    <h1>Verify your <em>booking.</em></h1>
+    <p class="muted">We sent a 6-digit code to <strong>{{ current_user.email }}</strong>. Enter it below within 5 minutes.</p>
+    <div class="notice">
+      <strong>{{ booking.car.name }}</strong><br>
+      {{ booking.source }} → {{ booking.destination }}<br>
+      {{ booking.pickup_date }} to {{ booking.return_date }} · {{ booking.days }} day(s)<br>
+      Estimated amount: <strong>₹{{ '{:,}'.format(booking.total_amount) }}</strong>
+    </div>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="field">6-digit OTP
+        <input name="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required autofocus placeholder="Enter OTP">
+      </label>
+      <button class="btn dark" type="submit">Verify and confirm request</button>
+    </form>
+    <p class="auth-switch">The code expires in 5 minutes. You have up to 5 attempts.</p>
+  </div>
+</section>
+{% endblock %}
